@@ -13,3 +13,10 @@ Add `https://github.com/REP-Julian/Last-Extracted` as a patch source in Morphe /
 ```bash
 ./gradlew :patches:build
 ```
+
+## Limitations
+- **Version-locked:** Targets **Last Extract v0.0.45 (`arm64-v8a`)** only (`libil2cpp.so` SHA-256 `3fafb818b6de317810d1b6cfbb0c47787eaa5d3eff43e90b130214ac84b23237`). Other versions or `armeabi-v7a` are rejected.
+- **Google Play Games Sign-In:** Fails on re-signed APKs without root + LSPosed (`CorePatch`). Guest/local save works.
+- **Android Support:** Requires 64-bit Android (`arm64-v8a`); tested on Android 13–16.
+- **Server-side IAP:** Real-money store purchases remain server-validated.
+
