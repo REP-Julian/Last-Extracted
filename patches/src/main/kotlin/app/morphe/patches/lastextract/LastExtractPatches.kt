@@ -1,8 +1,19 @@
 package app.morphe.patches.lastextract
 
+import app.morphe.patcher.patch.ApkFileType
+import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.rawResourcePatch
 
-private const val LAST_EXTRACT_PACKAGE = "com.xiaomo.lastextract"
+private val LAST_EXTRACT_COMPATIBILITY = Compatibility(
+    name = "Last Extract",
+    packageName = "com.xiaomo.lastextract",
+    apkFileType = ApkFileType.XAPK,
+    appIconColor = 0x2E7D32,
+    targets = listOf(
+        AppTarget(version = "0.0.45", isExperimental = false),
+    ),
+)
 
 @Suppress("unused")
 val lastExtractZeroCostAll = rawResourcePatch(
@@ -10,7 +21,7 @@ val lastExtractZeroCostAll = rawResourcePatch(
     description = "Makes Chip Chests, Gold, Stamina, Chip Slots/Recast, Armor/Part upgrades, Weapon Blueprints, and Character/Weapon Skins free without breaking in-match money.",
     default = true,
 ) {
-    compatibleWith(LAST_EXTRACT_PACKAGE)
+    compatibleWith(LAST_EXTRACT_COMPATIBILITY)
 
     execute {
         val arm64 = get(LastExtractNativeEditor.ARM64)
@@ -25,7 +36,7 @@ val lastExtractCrashFix = rawResourcePatch(
     description = "Prevents null-pointer SIGSEGV in ActivityManager.OnBattleGiveUp when returning to base or sweeping chapters.",
     default = true,
 ) {
-    compatibleWith(LAST_EXTRACT_PACKAGE)
+    compatibleWith(LAST_EXTRACT_COMPATIBILITY)
 
     execute {
         val arm64 = get(LastExtractNativeEditor.ARM64)
@@ -40,7 +51,7 @@ val lastExtract120Fps = rawResourcePatch(
     description = "Forces UnityEngine.Application.set_targetFrameRate to 120 FPS.",
     default = true,
 ) {
-    compatibleWith(LAST_EXTRACT_PACKAGE)
+    compatibleWith(LAST_EXTRACT_COMPATIBILITY)
 
     execute {
         val arm64 = get(LastExtractNativeEditor.ARM64)
@@ -55,7 +66,7 @@ val lastExtractNoAdsExp = rawResourcePatch(
     description = "Enables IsNoAdsPremium and sets AccountManager.get_PlayerExpRate to 10.0x.",
     default = false,
 ) {
-    compatibleWith(LAST_EXTRACT_PACKAGE)
+    compatibleWith(LAST_EXTRACT_COMPATIBILITY)
 
     execute {
         val arm64 = get(LastExtractNativeEditor.ARM64)
