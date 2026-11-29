@@ -12,7 +12,7 @@
           "name": "Last Extract",
           "description": null,
           "apkFileType": "APKS",
-          "appIconColor": null,
+          "appIconColor": "#2E7D32",
           "signatures": null,
           "targets": [
             {
@@ -38,7 +38,7 @@
           "name": "Last Extract",
           "description": null,
           "apkFileType": "APKS",
-          "appIconColor": null,
+          "appIconColor": "#2E7D32",
           "signatures": null,
           "targets": [
             {
@@ -64,7 +64,7 @@
           "name": "Last Extract",
           "description": null,
           "apkFileType": "APKS",
-          "appIconColor": null,
+          "appIconColor": "#2E7D32",
           "signatures": null,
           "targets": [
             {
@@ -90,7 +90,7 @@
           "name": "Last Extract",
           "description": null,
           "apkFileType": "APKS",
-          "appIconColor": null,
+          "appIconColor": "#2E7D32",
           "signatures": null,
           "targets": [
             {
