@@ -25,10 +25,7 @@ internal object LastExtractNativeEditor {
         0xC0.toByte(), 0x03, 0x5F, 0xD6.toByte(), // RET
     )
 
-    private val RET_10F = byteArrayOf(
-        0x00, 0x90.toByte(), 0x24, 0x1E, // FMOV S0, #10.0
-        0xC0.toByte(), 0x03, 0x5F, 0xD6.toByte(), // RET
-    )
+    private val ADD_W1_W0_W20_LSL3 = byteArrayOf(0x01, 0x0C, 0x14, 0x0B) // ADD W1, W0, W20, LSL #3 (8x EXP)
 
     private val MOV_W0_1 = byteArrayOf(0x20, 0x00, 0x80.toByte(), 0x52) // MOV W0, #1
     private val MOV_W0_16M = byteArrayOf(0x00, 0x20, 0xA0.toByte(), 0x52) // MOV W0, #0x1000000
@@ -85,9 +82,9 @@ internal object LastExtractNativeEditor {
     )
 
     private val NO_ADS_EXP_PATCHES: List<Pair<Int, ByteArray>> = listOf(
-        0xB7D65A4 to RET_TRUE,   // IsNoAdsPremium #1 -> true
-        0xB42FADC to RET_TRUE,   // IsNoAdsPremium #2 -> true
-        0x5CDD588 to RET_10F,    // AccountManager.get_PlayerExpRate -> 10.0f
+        0xB7D65A4 to RET_TRUE,          // IsNoAdsPremium #1 -> true
+        0xB42FADC to RET_TRUE,          // IsNoAdsPremium #2 -> true
+        0x5CF7F70 to ADD_W1_W0_W20_LSL3, // MoneyManager.AddMoney PlayerExp -> 8x gain
     )
 
     private fun validate(original: ByteArray) {

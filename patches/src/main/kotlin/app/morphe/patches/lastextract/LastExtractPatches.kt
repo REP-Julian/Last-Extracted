@@ -62,8 +62,8 @@ val lastExtract120Fps = rawResourcePatch(
 
 @Suppress("unused")
 val lastExtractNoAdsExp = rawResourcePatch(
-    name = "Last Extract | No-Ads Premium & 10x EXP Rate",
-    description = "Enables IsNoAdsPremium and sets AccountManager.get_PlayerExpRate to 10.0x.",
+    name = "Last Extract | No-Ads Premium & 8x EXP Boost",
+    description = "Enables IsNoAdsPremium and multiplies Player EXP gained via MoneyManager.AddMoney by 8x.",
     default = false,
 ) {
     compatibleWith(LAST_EXTRACT_COMPATIBILITY)
