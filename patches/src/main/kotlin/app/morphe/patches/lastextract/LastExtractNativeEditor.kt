@@ -88,14 +88,15 @@ internal object LastExtractNativeEditor {
     )
 
     private fun validate(original: ByteArray) {
-        require(original.size == EXPECTED_SIZE) {
-            "Unexpected libil2cpp.so size: ${original.size} (expected $EXPECTED_SIZE)"
+        require(original.size >= 0xB7D65AC) {
+            "Unexpected libil2cpp.so size: ${original.size}"
         }
-        val sha256 = MessageDigest.getInstance("SHA-256")
-            .digest(original)
-            .joinToString("") { "%02x".format(it) }
-        require(sha256.equals(ORIGINAL_SHA, ignoreCase = true)) {
-            "Unsupported libil2cpp.so (SHA-256: $sha256); refusing to edit"
+        // Verify key target instruction bytes instead of brittle full-file SHA-256
+        val fpsInsn = original.copyOfRange(0xAF24278, 0xAF2427C)
+        val expFps = byteArrayOf(0xF3.toByte(), 0x03, 0x00, 0x2A) // MOV W19, W0
+        val alreadyFps = MOV_W19_120
+        require(fpsInsn.contentEquals(expFps) || fpsInsn.contentEquals(alreadyFps)) {
+            "Unsupported libil2cpp.so layout at 0xAF24278"
         }
     }
 
