@@ -36,4 +36,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: patches/build/libs/patches-*.mpp
+          body_path: CHANGELOG.md
+          files: |
+            patches/build/libs/patches.mpp
+            patches/build/libs/patches-[0-9]*.mpp
