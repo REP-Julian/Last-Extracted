@@ -47,8 +47,6 @@ internal object LastExtractNativeEditor {
         0x5C1135C to MOV_W0_16M, // UIStoneWash.OnStoneWashBtnClick
         0x5C0896C to MOV_W0_16M, // UIPartPackItem.OnBuyBtnClick
         0x5BC3714 to MOV_W0_16M, // UISkinSelect.OnUnlockBtnClick
-        0x5CDE5B8 to MOV_W0_16M, // AccountManager.CheckSkinWaitUnlock
-        0x5CDE694 to MOV_W0_16M, // AccountManager.CheckSkinUpgrade
         0x5CCA9F0 to MOV_W0_16M, // DataExtensions.CheckLevelUpByTier
         0x5CCAA28 to MOV_W0_16M, // DataExtensions.CheckLevelUpByTier #2
         // CheckMoney call sites -> 1 (Equip, Weapon Blueprint, Character & Weapon Skins)
@@ -59,9 +57,6 @@ internal object LastExtractNativeEditor {
         0x5C365E8 to MOV_W0_1,   // UIWeaponSkinInfo.OnUnlockBtnClick
         0x5BC2CD4 to MOV_W0_1,   // UISkinSelect.UnlockHalloweenSkin
         0x5BC3D74 to MOV_W0_1,   // UISkinSelect.OnStarBtnClick
-        0x5CDE830 to MOV_W0_1,   // AccountManager.OnCheckWeaponSkinUnlock
-        0x5CDEC34 to MOV_W0_1,   // AccountManager.CheckWeaponSkinWaitUnlock
-        0x5CDEE30 to MOV_W0_1,   // AccountManager.CheckWeaponSkinWaitUnlockSkin
         // Zero currency deduction (meta-game MoneyManager only; BattleMoney untouched)
         0x5CF8664 to RET_VOID,   // MoneyManager.CostMoney(List<MoneyData>, ...)
         0x5CF87B4 to RET_VOID,   // MoneyManager.CostMoney(MoneyType, int, ...)
