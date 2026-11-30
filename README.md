@@ -1,22 +1,25 @@
-# Last-Extracted Morphe Patches
+# REP-Julian Morphe Patches (`Last-Extracted`)
 
-Morphe Patches for **Last Extract** (`com.xiaomo.lastextract`, v0.0.45).
+Consolidated Morphe patches repository for:
+- **Last Extract** (`0.0.45`)
+- **Punch Hero** (`com.gamevil.punchhero.glo` `1.3.8`, `arm64-v8a`)
+- **XP Hero** (merged from `lopikss-patches`)
 
-## Patches
-- **Last Extract | Zero Cost Shop, Upgrades, Blueprints & Skins** — Free Chip Chests, Gold, Stamina, Chip Slots/Recast, Armor/Part upgrades, Weapon Blueprints, and Character/Weapon Skins without breaking in-match money.
-- **Last Extract | Fix Return-to-Base & Sweep Crash** — Prevents null-pointer SIGSEGV in `ActivityManager.OnBattleGiveUp` when returning to base or sweeping chapters.
-- **Last Extract | Unlock 120 FPS** — Sets `Application.set_targetFrameRate` to `120` FPS.
-- **Last Extract |10x EXP Rate** — Enables `AccountManager.get_PlayerExpRate` to `10.0f`.
+## Punch Hero Notes
 
-## Usage in Morphe
-Add `https://github.com/REP-Julian/Last-Extracted` as a patch source in Morphe / Morphe Manager, or build locally:
-```bash
-./gradlew :patches:build
-```
+### Patches (`v1.1.0`)
+- **Punch Hero | Zero Cost Shop & Upgrades** (`default = true`) — Forces `ShopItemInfo.get_coin()` to `0`.
+- **Punch Hero | Unlock All Costumes & Sets** (`default = true`) — Forces `ShopItemInfo.get_hide()` to `false`, `ShopItemInfo.get_purchased()` to `true`, `SetItemInfo.get_purchased()` to `true`, and `SaveData.IsItemPurchased(int)` to `true`.
+- **Punch Hero | Unlock All Arcade Boxers** (`default = false`) — Forces `BoxerData.get_unlocked()` to `true`.
 
-## Limitations
-- **Version-locked:** Targets **Last Extract v0.0.45 (`arm64-v8a`)** only (`libil2cpp.so` SHA-256 `3fafb818b6de317810d1b6cfbb0c47787eaa5d3eff43e90b130214ac84b23237`). Other versions or `armeabi-v7a` are rejected.
-- **Google Play Games Sign-In:** Fails on re-signed APKs without root + LSPosed (`CorePatch`). Guest/local save works.
-- **Android Support:** Requires 64-bit Android (`arm64-v8a`); tested on Android 13–16.
-- **Server-side IAP:** Real-money store purchases remain server-validated.
+### Base 64-bit APK
+The original Punch Hero `1.3.8` release is 32-bit only (`armeabi-v7a`). The unpatched, signed 64-bit (`arm64-v8a`) base APK (`punch-hero-1-3-8-arm64.apk`) is attached directly to the [v1.1.0 release](https://github.com/REP-Julian/Last-Extracted/releases/tag/v1.1.0).
 
+### Unavailable Game Mechanics (Legacy Servers Offline)
+Punch Hero (`1.3.8`) was originally built against Cocosoft / Gamevil online services that are no longer active, so server-dependent features are unavailable:
+- **Event League (`EventLeagueManager`)** — Live event schedules, banners, and rewards are fetched from remote servers and cannot be loaded offline. Event-league costumes and sets are unlocked directly in the shop by the **Unlock All Costumes & Sets** patch.
+- **Gacha Shop (`GachaHelper` / `CocoGacha`)** — Remote gacha shop listings and pulls require the live Cocosoft gacha server.
+- **In-Game Notices (`CocoNotice`)** — Notice feeds point to `coconotice.cocosoft.co.kr/notice_v1`, which is offline.
+- **Online Leaderboards, Ads & IAP (`GamevilHelper`)** — Legacy Gamevil social/leaderboard, ad, and in-app purchase services are no longer reachable.
+
+Offline single-player modes (Arcade, Career / World Series leagues, Training, and Shop customization) work normally.
