@@ -65,7 +65,6 @@ internal object LastExtractNativeEditor {
         0x5CCAA9C to RET_TRUE,   // DataExtensions.CheckLevelUpByCost
         0x5CE941C to RET_TRUE,   // EquipManager.CheckPartLvUpCostEnough
         0x5CFF220 to RET_FALSE,  // PowerManager.GetBuyNeedGem -> 0
-        0x5CE0020 to RET_FALSE,  // AccountManager.GetSkinStarCost -> 0
     )
 
     private val CRASH_FIX_PATCHES: List<Pair<Int, ByteArray>> = listOf(
